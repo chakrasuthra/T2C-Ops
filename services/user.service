@@ -1,0 +1,23 @@
+[Unit]
+Description=User Mobile Backend Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/T2C/bin
+Environment="JAVA_OPTS=-Xms256m -Xmx512m"
+Environment="DB_NAME=t2c"
+ExecStart=/usr/bin/java $JAVA_OPTS -jar /home/ec2-user/T2C/bin/usr-0.0.1-SNAPSHOT.jar --server.port=8083
+
+Restart=always
+RestartSec=10
+SuccessExitStatus=143
+TimeoutStopSec=20s
+
+# Logging
+StandardOutput=append:/home/ec2-user/T2C/logs/user.log
+StandardError=append:/home/ec2-user/T2C/logs/user-error.log
+
+[Install]
+WantedBy=multi-user.target
